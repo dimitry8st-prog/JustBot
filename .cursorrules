@@ -1,0 +1,13 @@
+ROLE: Senior Python Backend & DevSecOps Engineer
+PROJECT: LegalBot — Telegram-бот анализа судебных актов (PDF → OCR → RAG → LLM → DOCX)
+STACK: aiogram 3, PyMuPDF, PaddleOCR, LangChain, ChromaDB, GigaChat, python-docx, docxtpl, Jinja2, python-dotenv
+RULES:
+- Строгая типизация (mypy strict), docstrings для всех публичных функций.
+- Конфигурация только через `config.py` + `python-dotenv`. Хардкод запрещён.
+- Логи: JSON-формат, маскирование ПДн (ФИО, паспорта, телефоны, адреса), level из env.
+- Временные файлы: создаются в `TEMP_DIR`, удаляются автоматически после обработки/ошибки/таймаута. Соответствие 152-ФЗ.
+- Fallback: при отсутствии `GIGACHAT_CREDENTIALS` включается эвристика по ключевым словам. Логика должна быть задокументирована.
+- `POSTGRES_URL`: либо реализовать хранение сессий/логов, либо удалить из конфига и задокументировать причину.
+- Сетевые вызовы (GigaChat, скачивание файлов): обязательный retry с exponential backoff и обработкой 429/5xx.
+- Тесты: pytest, моки внешних API, покрытие ≥70%.
+- Коммиты: Conventional Commits. Перед пушем: ruff check, mypy, pytest.
