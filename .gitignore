@@ -1,0 +1,86 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# --- Виртуальные окружения ---
+.env
+.venv/
+venv/
+env/
+ENV/
+
+# --- Секреты и конфиги ---
+.env
+.env.local
+.env.*.local
+*.env
+
+# --- Тесты и отчёты ---
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.hypothesis/
+nosetests.xml
+coverage.xml
+*.cover
+
+# --- Логи и временные файлы ---
+*.log
+*.session
+*.swp
+*.swo
+*~
+.cache/
+tmp/
+temp/
+legal_bot/temp_test/
+*.tmp
+
+# --- БД и хранилища ---
+*.db
+*.sqlite
+*.sqlite3
+db/chroma/
+chroma/
+instance/
+
+# --- IDE и ОС ---
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# --- Документы (генерируемые) ---
+appeal_*.docx
+*.docx
+!templates/*.docx
+!legal_bot/templates/*.docx
+
+# --- Прочее ---
+pip-log.txt
+pip-delete-this-directory.txt
+.webassets-cache
+celerybeat-schedule
+celerybeat.pid

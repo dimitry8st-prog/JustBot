@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  lint-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: legal_bot
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: legal_bot/pyproject.toml
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev,rag]"
+
+      - name: Ruff
+        run: python -m ruff check bot config.py utils ocr rag docxgen db legislation tests
+
+      - name: Mypy
+        run: python -m mypy
+
+      - name: Pytest with coverage
+        run: python -m pytest tests/ --cov-fail-under=40
+
