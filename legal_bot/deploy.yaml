@@ -1,4 +1,4 @@
-# Пример конфигурации для деплоя (Docker Compose / облачный runtime).
+# Пример конфигурации для деплоя. Актуальный compose: ../../docker-compose.yml
 # Секреты (BOT_TOKEN, GIGACHAT_CREDENTIALS) задавать через переменные окружения.
 
 services:
