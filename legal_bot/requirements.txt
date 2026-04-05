@@ -1,0 +1,10 @@
+# Зависимости задаются в pyproject.toml (единый источник истины).
+#
+# Установка приложения:
+#   pip install .
+# С OCR (PaddleOCR), как в Docker:
+#   pip install ".[ocr]"
+# Разработка (pytest, ruff, mypy):
+#   pip install -e ".[dev]"
+#
+# Зафиксировать lock-файл при необходимости: pip install pip-tools && pip-compile pyproject.toml

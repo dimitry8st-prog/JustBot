@@ -1,0 +1,31 @@
+# Запуск из корня репозитория: docker compose up --build
+services:
+  bot:
+    build:
+      context: ./legal_bot
+      dockerfile: Dockerfile
+    env_file:
+      - ./legal_bot/.env
+    ports:
+      - "8080:8080"
+    volumes:
+      - chroma_data:/data/chroma
+    restart: unless-stopped
+    environment:
+      CHROMA_PATH: /data/chroma
+      HEALTH_PORT: "8080"
+
+  # Опционально: задайте POSTGRES_URL в legal_bot/.env и при необходимости поднимите БД.
+  # postgres:
+  #   image: postgres:16-alpine
+  #   environment:
+  #     POSTGRES_USER: legalbot
+  #     POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me}
+  #     POSTGRES_DB: legalbot
+  #   volumes:
+  #     - pg_data:/var/lib/postgresql/data
+  #   ports:
+  #     - "5432:5432"
+
+volumes:
+  chroma_data: {}

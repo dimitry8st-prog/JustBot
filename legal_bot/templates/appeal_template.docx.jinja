@@ -1,0 +1,13 @@
+Апелляционная жалоба
+Номер дела: {{ case_data.case }}
+Суд: {{ case_data.court }}
+
+Участники:
+{% for party in case_data.parties %}
+- {{ party }}
+{% endfor %}
+
+Основания для отмены:
+{% for v in violations %}
+- {{ v.rule }}: {{ v.violation }}
+{% endfor %}

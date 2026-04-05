@@ -1,0 +1,32 @@
+# Пример конфигурации для деплоя (Docker Compose / облачный runtime).
+# Секреты (BOT_TOKEN, GIGACHAT_CREDENTIALS) задавать через переменные окружения.
+
+services:
+  bot:
+    build: .
+    # image: legal-bot:latest
+    environment:
+      - BOT_TOKEN=${BOT_TOKEN}
+      - GIGACHAT_CREDENTIALS=${GIGACHAT_CREDENTIALS}
+      - CHROMA_PATH=/data/chroma
+      - LOG_LEVEL=INFO
+      - MAX_PDF_SIZE_BYTES=20971520
+      - PROCESSING_TIMEOUT_SEC=300
+    volumes:
+      - chroma_data:/data
+    restart: unless-stopped
+    # resource limits при необходимости:
+    # deploy:
+    #   resources:
+    #     limits: { memory: 2G }
+  # db:
+  #   image: postgres:15
+  #   environment:
+  #     POSTGRES_USER: legalbot
+  #     POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+  #     POSTGRES_DB: legalbot
+  # cache:
+  #   image: redis:7
+
+volumes:
+  chroma_data: {}

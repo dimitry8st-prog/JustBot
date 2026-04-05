@@ -1,0 +1,95 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "legalbot"
+version = "0.1.0"
+description = "Telegram-бот анализа судебных актов (PDF → OCR → RAG → LLM → DOCX)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "aiogram==3.5.0",
+    "pymupdf==1.24.3",
+    "gigachat==0.1.26",
+    "docxtpl==0.16.8",
+    "Jinja2==3.1.4",
+    "python-dotenv==1.0.1",
+    "pydantic==2.7.4",
+    "tqdm==4.66.4",
+    "requests==2.32.3",
+    "PyYAML==6.0.1",
+    "psycopg2-binary==2.9.9",
+    "SQLAlchemy==2.0.30",
+    "asyncpg==0.29.0",
+    "cachetools==5.3.3",
+    "openpyxl==3.1.4",
+    "python-docx==1.1.2",
+    "numpy==1.26.4",
+    "pandas==2.2.2",
+    "scikit-learn==1.5.0",
+    "Pillow==10.3.0",
+    "aiohttp>=3.9.0",
+]
+
+[project.optional-dependencies]
+rag = [
+    "chromadb==0.5.0",
+    "langchain==0.2.1",
+    "langchain-community==0.2.1",
+]
+ocr = [
+    "paddlepaddle>=2.6.2,<3.0",
+    "paddleocr==2.7.3.3",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "pytest-cov>=4.1",
+    "ruff>=0.4",
+    "mypy>=1.10",
+    "black>=24.0",
+    "types-requests",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["bot*", "db*", "docxgen*", "legislation*", "ocr*", "rag*", "utils*"]
+
+[tool.setuptools]
+py-modules = ["config"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 140
+src = ["bot", "utils", "ocr", "rag", "docxgen", "db", "legislation", "config.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_ignores = true
+mypy_path = "."
+explicit_package_bases = true
+namespace_packages = true
+files = ["config.py", "bot", "utils", "db", "docxgen", "legislation", "rag", "ocr"]
+
+[[tool.mypy.overrides]]
+module = [
+    "chromadb.*",
+    "fitz",
+    "paddleocr.*",
+    "gigachat.*",
+    "aiogram.*",
+    "PIL.*",
+]
+ignore_missing_imports = true
+
+[tool.coverage.run]
+source = ["bot", "config.py", "utils", "ocr", "rag", "docxgen", "db", "legislation"]
+omit = ["*/tests/*", "*/scripts/*"]
+
+[tool.coverage.report]
+exclude_lines = ["pragma: no cover", "if TYPE_CHECKING:"]
